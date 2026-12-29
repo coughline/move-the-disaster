@@ -31,7 +31,8 @@ h2 { font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 70
 .small { font-variant-numeric: tabular-nums; }
 
 button, select { font: 700 0.9375rem/1.2 var(--font); min-height: 40px; padding: 8px 12px; border-radius: var(--radius); border: 1px solid #ffffff80; background: transparent; color: inherit; cursor: pointer; }
-button:hover, select:hover { background: #ffffff1f; }
+button:disabled { cursor: default; }
+button:hover:enabled, select:hover { background: #ffffff1f; }
 select { font-weight: 400; max-width: 100%; }
 option { color: var(--ink); background: var(--white); }
 .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

@@ -46,7 +46,7 @@ async function start() {
     cooperativeGestures: phone });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
   map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }));
-  await map.once("load");
+  await map.once("style.load");    // don't wait for every basemap tile
   map.addLayer(squares, map.getStyle().layers.find((l) => l.type === "symbol")?.id);
 
   // Stage one: the fewest squares that hold a share of the homes.
@@ -61,7 +61,6 @@ async function start() {
     $("cutoff").textContent = `${number(lit.cutoff)} home${lit.cutoff === 1 ? "" : "s"}`;
     if (!$("empty").hidden) squares.update({ cutoff: lit.cutoff });
   }
-  $("share").disabled = false;
   $("share").addEventListener("input", light);
   document.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => { $("share").value = b.dataset.share; light(); }));
   $("columns").addEventListener("change", () => {
@@ -159,6 +158,7 @@ async function start() {
   $("show-empty").addEventListener("click", () => stage("empty"));
   $("show-tornado").addEventListener("click", () => stage("tornado"));
   stage("empty");
+  document.querySelectorAll(".intro :disabled").forEach((control) => { control.disabled = false; });
   $("message").textContent = "";
 }
 

@@ -14,8 +14,8 @@
   <header class="intro">
     <h1>Exploring the U.S. Census Bureau Statistical Grid: <span>Where America Lives, and What a Tornado Would Hit</span></h1>
     <div class="stages" role="group" aria-label="Choose a map">
-      <button type="button" id="show-empty" aria-pressed="true">How empty is America?</button>
-      <button type="button" id="show-tornado" aria-pressed="false">Move the tornado</button>
+      <button type="button" disabled id="show-empty" aria-pressed="true">How empty is America?</button>
+      <button type="button" disabled id="show-tornado" aria-pressed="false">Move the tornado</button>
     </div>
 
     <section id="empty" aria-label="How empty is America?">
@@ -23,9 +23,9 @@
         <span>of the lower 48 states holds <b id="share-text">50%</b> of the homes.</span></p>
       <label class="slider"><span>Share of homes to light up</span>
         <input type="range" id="share" min="10" max="99" value="50" disabled></label>
-      <div class="ticks"><button type="button" data-share="50">Half</button><button type="button" data-share="90">90%</button><button type="button" data-share="99">99%</button></div>
+      <div class="ticks"><button type="button" disabled data-share="50">Half</button><button type="button" disabled data-share="90">90%</button><button type="button" disabled data-share="99">99%</button></div>
       <p class="small"><span id="squares">…</span> squares are lit, out of <span id="all-squares">…</span>. Each is 1 km on a side and has at least <span id="cutoff">…</span>.</p>
-      <label class="toggle"><input type="checkbox" id="columns" checked> Show homes as 3D columns</label>
+      <label class="toggle"><input type="checkbox" id="columns" checked disabled> Show homes as 3D columns</label>
     </section>
 
     <section id="tornado" aria-label="Move the tornado" hidden>
@@ -35,8 +35,8 @@
       <label class="slider"><span>Turn: <output id="angle">0°</output></span>
         <input type="range" id="turn" min="-180" max="180" value="0" step="1"></label>
       <div class="actions">
-        <button type="button" id="bring">Bring it to this view</button>
-        <button type="button" id="return">Back to Joplin</button>
+        <button type="button" disabled id="bring">Bring it to this view</button>
+        <button type="button" disabled id="return">Back to Joplin</button>
         <label>Or take it to <select id="places"><option value="">Choose a city</option></select></label>
       </div>
     </section>
