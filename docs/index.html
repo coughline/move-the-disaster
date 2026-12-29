@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See how few square kilometers hold half of America’s homes, then lay the path of the 2011 Joplin tornado over any place in the lower 48 states.">
+<title>Move the disaster</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Move the disaster</h1>
+    <div class="stages" role="group" aria-label="Choose a map">
+      <button type="button" id="show-empty" aria-pressed="true">How empty is America?</button>
+      <button type="button" id="show-tornado" aria-pressed="false">Move the tornado</button>
+    </div>
+
+    <section id="empty" aria-label="How empty is America?">
+      <p class="headline"><strong id="area">…</strong>
+        <span>of the lower 48 states holds <b id="share-text">50%</b> of the homes.</span></p>
+      <label class="slider"><span>Share of homes to light up</span>
+        <input type="range" id="share" min="10" max="99" value="50" disabled></label>
+      <div class="ticks"><button type="button" data-share="50">Half</button><button type="button" data-share="90">90%</button><button type="button" data-share="99">99%</button></div>
+      <p class="small"><span id="squares">…</span> squares are lit, out of <span id="all-squares">…</span>. Each is 1 km on a side and has at least <span id="cutoff">…</span>.</p>
+      <label class="toggle"><input type="checkbox" id="columns" checked> Show homes as 3D columns</label>
+    </section>
+
+    <section id="tornado" aria-label="Move the tornado" hidden>
+      <p>On May 22, 2011, a tornado crossed Joplin, Missouri, and 161 people died. This is the size of its path. Drag it anywhere, and turn it.</p>
+      <p class="headline" role="status"><strong id="count">…</strong>
+        <span><span id="count-label">homes in its path here today.</span> <span id="range"></span></span></p>
+      <label class="slider"><span>Turn: <output id="angle">0°</output></span>
+        <input type="range" id="turn" min="-180" max="180" value="0" step="1"></label>
+      <div class="actions">
+        <button type="button" id="bring">Bring it to this view</button>
+        <button type="button" id="return">Back to Joplin</button>
+        <label>Or take it to <select id="places"><option value="">Choose a city</option></select></label>
+      </div>
+    </section>
+  </header>
+
+  <section class="map-area" aria-label="Map">
+    <div id="map"></div>
+    <p id="map-count" aria-hidden="true" hidden></p>
+    <p id="message" role="status">Loading 149.7 million homes</p>
+  </section>
+
+  <div class="details">
+    <section data-for="tornado" hidden>
+      <h2>Compared with Joplin</h2>
+      <table>
+        <thead><tr><th scope="col">Homes in the path</th><th scope="col">Count</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Where it is now</th><td id="here">…</td></tr>
+          <tr><th scope="row">Back on Joplin, today’s homes</th><td id="joplin">…</td></tr>
+          <tr><th scope="row">Homes and apartment buildings damaged in 2011</th><td>7,411</td></tr>
+        </tbody>
+      </table>
+      <p class="small">The last two won’t match. The 2011 record, from the <a href="https://doi.org/10.6028/NIST.NCSTAR.3">federal investigation</a>, counts buildings, and an apartment building holds many homes. It also includes light damage outside this path, and Joplin has been rebuilt since.</p>
+    </section>
+
+    <section data-for="tornado" hidden>
+      <h2>What this shows</h2>
+      <p>The number is how many homes are inside the path. It doesn’t say how many would be damaged, and it isn’t a forecast. A real tornado would take its own path.</p>
+      <p>The path is 22 miles long and covers 13 square miles. Inside Joplin, its edge is where investigators estimated winds of at least 86 mph. Outside the city, it uses the widest width in the National Weather Service survey, so that part is probably too wide.</p>
+    </section>
+
+    <section data-for="tornado" hidden>
+      <h2>Why a range?</h2>
+      <p>The grid says how many homes are in each square, but not where. When the path covers part of a square, this counts the same part of its homes.</p>
+      <p>I tested that on 1,200 random spots in Wake County, North Carolina, where the position of every building is known. About 9 in 10 real counts fell inside a range like this one. It may be less reliable where homes are bunched together, such as beside a lake.</p>
+    </section>
+
+    <section data-for="empty">
+      <h2>Reading the map</h2>
+      <p>The slider lights the fullest squares first, so it always uses the fewest it can. <span id="none">…</span> of the squares have no homes at all.</p>
+      <p>Zoomed out, nearby squares are combined so you can see them. Zoom in for the real 1 km squares. Taller columns mean more homes per square kilometer.</p>
+      <p>These are home addresses, not people. Vacant and vacation homes count too. The total includes squares that are all water, mostly along the coasts and in the Great Lakes.</p>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>Homes: <a href="https://www.census.gov/geographies/grids.html">U.S. Census Bureau Statistical Grid</a>, address counts for November 2026. Lower 48 states and Washington, D.C.</li>
+        <li>Tornado path: <a href="https://doi.org/10.6028/NIST.NCSTAR.3">NIST NCSTAR 3</a>, traced from Figures 2-8 and 2-23, and <a href="https://www.ncdc.noaa.gov/stormevents/">NOAA Storm Events</a> outside Joplin.</li>
+        <li>Basemap: <a href="https://openfreemap.org">OpenFreeMap</a>, © OpenMapTiles, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</li>
+      </ul>
+    </section>
+
+    <footer>Personal learning project. Views are my own.</footer>
+  </div>
+</main>
+<noscript>This map needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
