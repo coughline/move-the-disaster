@@ -10,6 +10,7 @@ Claude picked these starting values on December 29, 2026 so there was something 
 | Range | Sized to hold about 9 in 10 real counts (open) | Tested, and narrow enough to be useful | Strict limits: whole squares inside, up to every square touched |
 | What "share of America" is measured against | All 8,108,548 squares, including 308,317 with no land (open) | Simple, and matches the published grid | Squares with land only: half the homes would be in 0.97% |
 | How the grid reaches the browser | One 2.8 MB file, not map tiles | The slider ranks every square in the country, so it needs them all at once | Map tiles, as in the original plan |
+| Page title | "Exploring the U.S. Census Bureau Statistical Grid: Where America Lives, and What a Tornado Would Hit" (**Eric chose this, December 29, 2026**) | Leads with the grid and covers both parts of the page | "Move the disaster", which is still the repository name |
 | Compass direction | The path keeps its real heading wherever it goes | Otherwise it would tilt as it moves east or west | None considered |
 
 ## How much the path's edge matters

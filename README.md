@@ -1,4 +1,6 @@
-# Move the disaster
+# Exploring the U.S. Census Bureau Statistical Grid: Where America Lives, and What a Tornado Would Hit
+
+**Live page:** https://coughline.github.io/move-the-disaster/
 
 How big is a disaster? Lay the path of the 2011 Joplin tornado over any place in the lower 48 states, and see how many homes are in it today.
 
